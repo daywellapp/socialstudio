@@ -70,8 +70,7 @@ const pc=p=>PL[p]||"var(--p)";
 const NAV=[["plan","Content Planner","📝"],["cal","Content Calendar","🗓"],["tasks","Tasks","✅"]];
 
 function theme(){const t=THEMES[S.theme]||THEMES.Lavender,r=document.documentElement;r.style.setProperty("--p",t[0]);r.style.setProperty("--p2",t[1]);S.dark===null?r.removeAttribute("data-theme"):r.dataset.theme=S.dark?"dark":"light"}
-function side(){return`<div class="logo"><i>✦</i>Socially Studio</div>`+NAV.map(n=>`<div class="nav ${ui.page===n[0]?"on":""}" data-a="nav" data-v="${n[0]}"><span>${n[2]}</span>${n[1]}</div>`).join("")+`<div class="sw"><small>Colour theme</small><div class="dots">${Object.entries(THEMES).map(([k,v])=>`<div class="dot ${S.theme===k?"on":""}" title="${k}" data-a="theme" data-v="${k}" style="background:linear-gradient(135deg,${v[0]},${v[1]})"></div>`).join("")}</div><div class="row" style="margin-top:12px"><button class="btn sm" data-a="mode">${S.dark?"☀ Light":"🌙 Dark"} mode</button></div></div>`}
-
+function side(){return`<div class="logo"><img src="logo.png" alt="Social Studio">Social Studio</div>`+
 function cell(p,c){
  const[k,,t]=c,v=p[k]??"",a=`class="cell" data-id="${p.id}" data-k="${k}"`;
  if(t==="status")return`<select ${a} style="font-weight:700;color:${ST[v]||"inherit"}">${Object.keys(ST).map(s=>`<option ${s===v?"selected":""}>${s}</option>`).join("")}</select>`;
